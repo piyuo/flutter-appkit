@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.8.3](https://github.com/piyuo/flutter-appkit/compare/v3.8.2...v3.8.3) (2026-12-08)
+
+
+### Bug Fixes
+
+* replace deprecated flutter ui package imports [#303](https://github.com/piyuo/flutter-appkit/issues/303) ([015af9d](https://github.com/piyuo/flutter-appkit/commit/015af9d92394fef0414355f0a31379a7a382a47e))
+
 ## [3.8.2](https://github.com/piyuo/flutter-appkit/compare/v3.8.1...v3.8.2) (2026-09-08)
 
 

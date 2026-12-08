@@ -12,8 +12,8 @@
 //   - Integration Tests
 // ===============================================
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_appkit/src/l10n/generated/localization.dart';
 import 'package:flutter_appkit/src/preferences.dart' as preferences;
 import 'package:flutter_appkit/src/show_dialog.dart';

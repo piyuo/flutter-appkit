@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'localization_ar.dart' deferred as localization_ar;
@@ -59,10 +59,8 @@ import 'localization_zh.dart' deferred as localization_zh;
 ///
 /// ```yaml
 /// dependencies:
-///   # Internationalization support.
-///   flutter_localizations:
-///     sdk: flutter
-///   intl: any # Use the pinned version from flutter_localizations
+///   material_ui: any
+///   intl: any
 ///
 ///   # Rest of dependencies
 /// ```
@@ -88,7 +86,7 @@ import 'localization_zh.dart' deferred as localization_zh;
 /// property.
 abstract class Localization {
   Localization(String locale)
-      : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -103,19 +101,16 @@ abstract class Localization {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
@@ -147,7 +142,7 @@ abstract class Localization {
     Locale('uk'),
     Locale('vi'),
     Locale('zh'),
-    Locale('zh', 'CN')
+    Locale('zh', 'CN'),
   ];
 
   /// No description provided for @error_content.
@@ -179,35 +174,35 @@ class _LocalizationDelegate extends LocalizationsDelegate<Localization> {
 
   @override
   bool isSupported(Locale locale) => <String>[
-        'ar',
-        'bn',
-        'de',
-        'el',
-        'en',
-        'es',
-        'fa',
-        'fr',
-        'he',
-        'hi',
-        'hu',
-        'id',
-        'it',
-        'ja',
-        'ko',
-        'ms',
-        'my',
-        'nl',
-        'pl',
-        'pt',
-        'ro',
-        'ru',
-        'sr',
-        'th',
-        'tr',
-        'uk',
-        'vi',
-        'zh'
-      ].contains(locale.languageCode);
+    'ar',
+    'bn',
+    'de',
+    'el',
+    'en',
+    'es',
+    'fa',
+    'fr',
+    'he',
+    'hi',
+    'hu',
+    'id',
+    'it',
+    'ja',
+    'ko',
+    'ms',
+    'my',
+    'nl',
+    'pl',
+    'pt',
+    'ro',
+    'ru',
+    'sr',
+    'th',
+    'tr',
+    'uk',
+    'vi',
+    'zh',
+  ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_LocalizationDelegate old) => false;
@@ -220,9 +215,9 @@ Future<Localization> lookupLocalization(Locale locale) {
       {
         switch (locale.countryCode) {
           case 'CN':
-            return localization_zh
-                .loadLibrary()
-                .then((dynamic _) => localization_zh.LocalizationZhCn());
+            return localization_zh.loadLibrary().then(
+              (dynamic _) => localization_zh.LocalizationZhCn(),
+            );
         }
         break;
       }
@@ -231,122 +226,123 @@ Future<Localization> lookupLocalization(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
     case 'ar':
-      return localization_ar
-          .loadLibrary()
-          .then((dynamic _) => localization_ar.LocalizationAr());
+      return localization_ar.loadLibrary().then(
+        (dynamic _) => localization_ar.LocalizationAr(),
+      );
     case 'bn':
-      return localization_bn
-          .loadLibrary()
-          .then((dynamic _) => localization_bn.LocalizationBn());
+      return localization_bn.loadLibrary().then(
+        (dynamic _) => localization_bn.LocalizationBn(),
+      );
     case 'de':
-      return localization_de
-          .loadLibrary()
-          .then((dynamic _) => localization_de.LocalizationDe());
+      return localization_de.loadLibrary().then(
+        (dynamic _) => localization_de.LocalizationDe(),
+      );
     case 'el':
-      return localization_el
-          .loadLibrary()
-          .then((dynamic _) => localization_el.LocalizationEl());
+      return localization_el.loadLibrary().then(
+        (dynamic _) => localization_el.LocalizationEl(),
+      );
     case 'en':
-      return localization_en
-          .loadLibrary()
-          .then((dynamic _) => localization_en.LocalizationEn());
+      return localization_en.loadLibrary().then(
+        (dynamic _) => localization_en.LocalizationEn(),
+      );
     case 'es':
-      return localization_es
-          .loadLibrary()
-          .then((dynamic _) => localization_es.LocalizationEs());
+      return localization_es.loadLibrary().then(
+        (dynamic _) => localization_es.LocalizationEs(),
+      );
     case 'fa':
-      return localization_fa
-          .loadLibrary()
-          .then((dynamic _) => localization_fa.LocalizationFa());
+      return localization_fa.loadLibrary().then(
+        (dynamic _) => localization_fa.LocalizationFa(),
+      );
     case 'fr':
-      return localization_fr
-          .loadLibrary()
-          .then((dynamic _) => localization_fr.LocalizationFr());
+      return localization_fr.loadLibrary().then(
+        (dynamic _) => localization_fr.LocalizationFr(),
+      );
     case 'he':
-      return localization_he
-          .loadLibrary()
-          .then((dynamic _) => localization_he.LocalizationHe());
+      return localization_he.loadLibrary().then(
+        (dynamic _) => localization_he.LocalizationHe(),
+      );
     case 'hi':
-      return localization_hi
-          .loadLibrary()
-          .then((dynamic _) => localization_hi.LocalizationHi());
+      return localization_hi.loadLibrary().then(
+        (dynamic _) => localization_hi.LocalizationHi(),
+      );
     case 'hu':
-      return localization_hu
-          .loadLibrary()
-          .then((dynamic _) => localization_hu.LocalizationHu());
+      return localization_hu.loadLibrary().then(
+        (dynamic _) => localization_hu.LocalizationHu(),
+      );
     case 'id':
-      return localization_id
-          .loadLibrary()
-          .then((dynamic _) => localization_id.LocalizationId());
+      return localization_id.loadLibrary().then(
+        (dynamic _) => localization_id.LocalizationId(),
+      );
     case 'it':
-      return localization_it
-          .loadLibrary()
-          .then((dynamic _) => localization_it.LocalizationIt());
+      return localization_it.loadLibrary().then(
+        (dynamic _) => localization_it.LocalizationIt(),
+      );
     case 'ja':
-      return localization_ja
-          .loadLibrary()
-          .then((dynamic _) => localization_ja.LocalizationJa());
+      return localization_ja.loadLibrary().then(
+        (dynamic _) => localization_ja.LocalizationJa(),
+      );
     case 'ko':
-      return localization_ko
-          .loadLibrary()
-          .then((dynamic _) => localization_ko.LocalizationKo());
+      return localization_ko.loadLibrary().then(
+        (dynamic _) => localization_ko.LocalizationKo(),
+      );
     case 'ms':
-      return localization_ms
-          .loadLibrary()
-          .then((dynamic _) => localization_ms.LocalizationMs());
+      return localization_ms.loadLibrary().then(
+        (dynamic _) => localization_ms.LocalizationMs(),
+      );
     case 'my':
-      return localization_my
-          .loadLibrary()
-          .then((dynamic _) => localization_my.LocalizationMy());
+      return localization_my.loadLibrary().then(
+        (dynamic _) => localization_my.LocalizationMy(),
+      );
     case 'nl':
-      return localization_nl
-          .loadLibrary()
-          .then((dynamic _) => localization_nl.LocalizationNl());
+      return localization_nl.loadLibrary().then(
+        (dynamic _) => localization_nl.LocalizationNl(),
+      );
     case 'pl':
-      return localization_pl
-          .loadLibrary()
-          .then((dynamic _) => localization_pl.LocalizationPl());
+      return localization_pl.loadLibrary().then(
+        (dynamic _) => localization_pl.LocalizationPl(),
+      );
     case 'pt':
-      return localization_pt
-          .loadLibrary()
-          .then((dynamic _) => localization_pt.LocalizationPt());
+      return localization_pt.loadLibrary().then(
+        (dynamic _) => localization_pt.LocalizationPt(),
+      );
     case 'ro':
-      return localization_ro
-          .loadLibrary()
-          .then((dynamic _) => localization_ro.LocalizationRo());
+      return localization_ro.loadLibrary().then(
+        (dynamic _) => localization_ro.LocalizationRo(),
+      );
     case 'ru':
-      return localization_ru
-          .loadLibrary()
-          .then((dynamic _) => localization_ru.LocalizationRu());
+      return localization_ru.loadLibrary().then(
+        (dynamic _) => localization_ru.LocalizationRu(),
+      );
     case 'sr':
-      return localization_sr
-          .loadLibrary()
-          .then((dynamic _) => localization_sr.LocalizationSr());
+      return localization_sr.loadLibrary().then(
+        (dynamic _) => localization_sr.LocalizationSr(),
+      );
     case 'th':
-      return localization_th
-          .loadLibrary()
-          .then((dynamic _) => localization_th.LocalizationTh());
+      return localization_th.loadLibrary().then(
+        (dynamic _) => localization_th.LocalizationTh(),
+      );
     case 'tr':
-      return localization_tr
-          .loadLibrary()
-          .then((dynamic _) => localization_tr.LocalizationTr());
+      return localization_tr.loadLibrary().then(
+        (dynamic _) => localization_tr.LocalizationTr(),
+      );
     case 'uk':
-      return localization_uk
-          .loadLibrary()
-          .then((dynamic _) => localization_uk.LocalizationUk());
+      return localization_uk.loadLibrary().then(
+        (dynamic _) => localization_uk.LocalizationUk(),
+      );
     case 'vi':
-      return localization_vi
-          .loadLibrary()
-          .then((dynamic _) => localization_vi.LocalizationVi());
+      return localization_vi.loadLibrary().then(
+        (dynamic _) => localization_vi.LocalizationVi(),
+      );
     case 'zh':
-      return localization_zh
-          .loadLibrary()
-          .then((dynamic _) => localization_zh.LocalizationZh());
+      return localization_zh.loadLibrary().then(
+        (dynamic _) => localization_zh.LocalizationZh(),
+      );
   }
 
   throw FlutterError(
-      'Localization.delegate failed to load unsupported locale "$locale". This is likely '
-      'an issue with the localizations generation tool. Please file an issue '
-      'on GitHub with a reproducible sample app and the gen-l10n configuration '
-      'that was used.');
+    'Localization.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
 }

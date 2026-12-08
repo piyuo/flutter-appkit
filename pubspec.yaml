@@ -9,34 +9,36 @@ version: 3.8.2
 homepage: https://github.com/piyuo/flutter-appkit/
 
 environment:
-  sdk: '>=3.0.0 <4.0.0'
+  sdk: '>=3.13.0 <4.0.0'
+  flutter: '>=3.47.0'
 
 dependencies:
-  sentry_flutter: ^9.29.0
+  sentry_flutter: ^10.7.0
   flutter:
     sdk: flutter
   flutter_localizations:
     sdk: flutter
-  intl: ^0.20.2
+  intl: ^0.20.3
   shared_preferences: ^2.5.5
   url_launcher: ^6.3.2
-  flutter_riverpod: ^3.4.2 # block by analyzer
-  riverpod_annotation: ^4.0.6 # block by analyzer
+  flutter_riverpod: ^3.5.0
+  riverpod_annotation: ^4.0.8
   talker: ^5.1.20
   talker_flutter: ^5.1.20
   talker_riverpod_logger: ^5.1.20
   flutter_dotenv: ^6.0.1
   universal_io: ^2.3.1
-  liquid_glass_widgets: ^1.2.3
+  liquid_glass_widgets: ^1.26.0
+  material_ui: ^1.13.0
+  cupertino_ui: ^1.1.8
 dev_dependencies:
-  analyzer: ^13.3.0 # block by test
-  sentry_dart_plugin: ^3.4.0
+  sentry_dart_plugin: ^3.6.0
   build_runner: ^2.16.0
   flutter_test:
     sdk: flutter
-  mockito: ^5.8.1 # block by analyzer
+  mockito: ^5.8.1
   flutter_lints: ^6.0.0
-  riverpod_generator: ^4.0.8 # block by analyzer
+  riverpod_generator: ^4.0.10
 
 
 # The following section is specific to Flutter.

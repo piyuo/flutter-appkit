@@ -16,7 +16,7 @@
 import 'dart:isolate';
 
 import 'package:flutter/foundation.dart'; // Import for kReleaseMode
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:talker_flutter/talker_flutter.dart';
 
@@ -99,9 +99,12 @@ class CleanLogFormatter extends LoggerFormatter {
 void logShowConsole(BuildContext context) {
   Navigator.of(context).push(
     MaterialPageRoute(
-      builder: (_) => TalkerScreen(
-        talker: talker,
-        appBarTitle: 'Console',
+      // TalkerScreen still uses legacy Material types, so bridge it until Talker migrates.
+      builder: (_) => MaterialUiCompatibilityBridge( // ignore: deprecated_member_use
+        child: TalkerScreen(
+          talker: talker,
+          appBarTitle: 'Console',
+        ),
       ),
     ),
   );

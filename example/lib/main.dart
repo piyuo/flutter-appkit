@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_appkit/flutter_appkit.dart' as appkit;
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'language_dropdown.dart';
@@ -44,12 +43,7 @@ class ExampleApp extends ConsumerWidget {
       home: const MyHomePage(title: 'Flutter Demo Home Page'),
       locale: locale,
       localeResolutionCallback: appkit.localeResolutionCallback,
-      localizationsDelegates: const [
-        appkit.Localization.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
+      localizationsDelegates: appkit.Localization.localizationsDelegates,
       supportedLocales: appkit.Localization.supportedLocales,
     );
   }

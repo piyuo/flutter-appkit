@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## [3.9.0](https://github.com/piyuo/flutter_appkit/compare/v3.8.3...v3.9.0) (2026-12-12)
+
+
+### Features
+
+* rename project to flutter_appkit [#306](https://github.com/piyuo/flutter_appkit/issues/306) ([986873e](https://github.com/piyuo/flutter_appkit/commit/986873edf49e81d02f24ec9457c26423f3283f9f))
+
 ## [3.8.3](https://github.com/piyuo/flutter_appkit/compare/v3.8.2...v3.8.3) (2026-12-08)
 
 

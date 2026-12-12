@@ -60,7 +60,7 @@ dependencies:
   flutter_appkit:
     git:
       url: https://github.com/piyuo/flutter_appkit.git
-      ref: 3.8.3 # x-release-please-version
+      ref: 3.9.0 # x-release-please-version
 
 ```
 

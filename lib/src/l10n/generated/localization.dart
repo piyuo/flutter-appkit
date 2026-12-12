@@ -59,8 +59,10 @@ import 'localization_zh.dart' deferred as localization_zh;
 ///
 /// ```yaml
 /// dependencies:
-///   material_ui: any
-///   intl: any
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
 ///
 ///   # Rest of dependencies
 /// ```

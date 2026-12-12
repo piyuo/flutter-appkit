@@ -6,7 +6,7 @@ description: Production-ready runtime and infrastructure support for Flutter app
 publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 version: 3.8.3
-homepage: https://github.com/piyuo/flutter-appkit/
+homepage: https://github.com/piyuo/flutter_appkit/
 
 environment:
   sdk: '>=3.13.0 <4.0.0'
@@ -28,7 +28,7 @@ dependencies:
   talker_riverpod_logger: ^5.1.20
   flutter_dotenv: ^6.0.1
   universal_io: ^2.3.1
-  liquid_glass_widgets: ^1.26.0
+  liquid_glass_widgets: ^1.28.0
   material_ui: ^1.13.0
   cupertino_ui: ^1.1.8
 dev_dependencies:

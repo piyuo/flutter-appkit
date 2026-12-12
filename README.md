@@ -4,7 +4,7 @@ A robust Flutter foundation library that provides essential application infrastr
 
 ## Table of Contents
 
-- [Flutter AppKit](#flutter-appkit)
+- [Flutter AppKit](#flutter_appkit)
   - [Table of Contents](#table-of-contents)
   - [Features](#features)
   - [Installation](#installation)
@@ -59,7 +59,7 @@ Add this to your package's `pubspec.yaml` file:
 dependencies:
   flutter_appkit:
     git:
-      url: https://github.com/piyuo/flutter-appkit.git
+      url: https://github.com/piyuo/flutter_appkit.git
       ref: 3.8.3 # x-release-please-version
 
 ```

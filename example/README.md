@@ -96,54 +96,6 @@ flutter pub get
 
 4- Add '--disable-web-security'
 
-### CocoaPods's specs repository is too out-of-date to satisfy dependencies
-
-``` bash
-delete ios/Podfile.lock
-cd ios
-pod repo update
-```
-
-### if you encounter something like
-
-``` bash
-In Podfile:
-        mobile_scanner (from `.symlinks/plugins/mobile_scanner/ios`) was resolved to 3.2.0, which depends on
-          GoogleMLKit/BarcodeScanning (~> 4.0.0)
-```
-
-try
-
-``` bash
-rm ios/Podfile.lock
-cd ios
-pod repo update
-```
-
-### sudo gem install cocoapods
-
-ERROR:  While executing gem ... (Gem::FilePermissionError)
-    You don't have write permissions for the /usr/bin directory.
-
-this is a macOS problem
-
-try
-
-``` bash
-sudo gem install cocoapods -n /usr/local/bin
-
-or
-
-Create a ~/.gemrc file
-
-vim .gemrc
-With the following content:
-
-:gemdir:
-   - ~/.gem/ruby
-install: -n /usr/local/bin
-```
-
 ### user image picker in mac os
 
 add DebugProfile.entitlements/ Release.entitlements
